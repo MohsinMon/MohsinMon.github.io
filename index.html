@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NasMo Studio</title>
 <meta name="description" content="NasMo Studio makes Car Arrow Puzzle: Car Island, a cozy offline car puzzle game on Google Play.">
-<link rel="icon" href="icon.jpg" type="image/jpeg">
+<link rel="icon" href="nasmo-icon.png" type="image/png">
 <style>
   * { box-sizing: border-box; }
   html { min-height: 100%; background: linear-gradient(180deg, #9cc8fb 0%, #dcecfd 58%, #f8e8ef 100%) no-repeat #f8e8ef; }
@@ -20,15 +20,15 @@
     text-align: center;
   }
   h1, h2, p { margin: 0; }
-  h1 { font-size: clamp(2.5rem, 9vw, 3.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .logo { display: block; width: 260px; height: auto; margin: 0 auto; }
   h2 { font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
   h2 span { white-space: nowrap; }
   p { margin-top: 0.4rem; font-size: 1.3rem; line-height: 1.4; }
-  img {
+  .game {
     display: block;
-    width: 240px;
-    height: 240px;
-    margin: 2rem auto 1.5rem;
+    width: 200px;
+    height: 200px;
+    margin: 2.75rem auto 1.5rem;
     border-radius: 22%;
     box-shadow: 0 14px 34px rgba(23, 48, 77, 0.28);
   }
@@ -47,16 +47,18 @@
   }
   .play:hover { background: #17692a; }
   .privacy { display: inline-block; padding: 0.4rem 0.6rem; font-size: 1.15rem; }
+  .studio { margin-top: 1.25rem; font-size: 1.05rem; }
 </style>
 </head>
 <body>
 <main>
-  <h1>NasMo Studio</h1>
-  <img src="icon.jpg" width="240" height="240" alt="Car Island: a yellow car floating down to a small green island under a red and white parachute">
+  <h1><img class="logo" src="nasmo-logo.webp" width="720" height="735" alt="NasMo Studio"></h1>
+  <img class="game" src="icon.jpg" width="200" height="200" alt="Car Island: a yellow car floating down to a small green island under a red and white parachute">
   <h2>Car Arrow Puzzle: <span>Car Island</span></h2>
   <p>Cozy offline car puzzle game</p>
   <a class="play" href="https://play.google.com/store/apps/details?id=com.NasMoStuido.GrandCarSimulatorVintageCar">Get it on Google Play</a>
   <div><a class="privacy" href="https://sites.google.com/view/car-island-privacy">Privacy policy</a></div>
+  <p class="studio">© 2026 NasMo Studio</p>
 </main>
 </body>
 </html>
