@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Arrow Puzzle: Car Island</title>
+<meta name="description" content="A friend sent you an island. Can you clear it?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Car Arrow Puzzle: Car Island">
+<meta property="og:description" content="A friend sent you an island. Can you clear it?">
+<meta property="og:image" content="https://mohsinmon.github.io/car-island/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.jpg" type="image/jpeg">
+<style>
+  @font-face { font-family: Skranji; src: url("skranji.woff2") format("woff2"); font-display: swap; }
+  * { box-sizing: border-box; }
+  html { min-height: 100%; background: linear-gradient(180deg, #58b4f7 0%, #a9dcfd 45%, #fdeede 100%) no-repeat #fdeede; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem 1rem 1.75rem;
+    color: #4a2208;
+    font-family: Skranji, ui-rounded, "Segoe UI", Roboto, system-ui, sans-serif;
+    font-weight: 700;
+    text-align: center;
+  }
+  main { width: min(100%, 46rem, 98vh); }
+  img { display: block; width: 100%; height: auto; border: 0.5rem solid #fbe3b5; border-radius: 1.75rem; box-shadow: 0 0 0 4px #4a2208, 0 14px 34px rgba(23, 48, 77, 0.3); }
+  h1 { margin: 1.75rem 0 0; font-size: clamp(1.75rem, 7.4vw, 3rem); line-height: 1.15; text-wrap: balance; }
+  p { margin: 0.5rem 0 0; font-size: clamp(1.35rem, 5.6vw, 2rem); }
+  a {
+    display: inline-grid;
+    place-items: center;
+    --w: min(86vw, 24rem);
+    width: var(--w);
+    aspect-ratio: 760 / 235;
+    margin-top: 1.4rem;
+    padding: 0 calc(var(--w) * 0.16) 0 calc(var(--w) * 0.36);
+    background: url("play.webp") center / contain no-repeat;
+    color: #fff4e0;
+    font-size: clamp(1.9rem, 9.4vw, 2.7rem);
+    line-height: 1;
+    text-decoration: none;
+    text-shadow: 2px 0 #2b1405, -2px 0 #2b1405, 0 2px #2b1405, 0 -2px #2b1405, 1.5px 1.5px #2b1405, -1.5px 1.5px #2b1405, 1.5px -1.5px #2b1405, -1.5px -1.5px #2b1405, 0 4px #2b1405;
+  }
+  a:hover { filter: brightness(1.07); }
+  a:active { transform: scale(0.97); }
+  a:focus-visible { outline: 4px solid #4a2208; outline-offset: 2px; border-radius: 3rem; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    main { width: min(100%, 58rem); display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 1.25rem; justify-items: center; }
+    img { grid-row: 1 / 4; }
+    h1 { align-self: end; margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+    p { font-size: clamp(1.2rem, 3vw, 1.6rem); }
+    a { --w: min(40vw, 20rem); align-self: start; margin-top: 0.8rem; font-size: clamp(1.4rem, 4.4vw, 2.2rem); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img id="card" src="card.jpg" width="1200" height="630" alt="Car Island: an island in the sky, full of toy cars with white arrows on their roofs">
+  <script>
+    // The picture of the very island that was sent (i/<level>.webp); an island of the day has none and keeps the one above.
+    const number = (location.search.match(/^\?(\d{1,4})/) || [])[1], card = document.getElementById("card");
+    if (number && +number <= 200) { card.onerror = () => { card.onerror = null; card.src = "card.jpg"; }; card.src = `i/${+number}.webp`; }
+  </script>
+  <h1 id="sent">A friend sent you an island</h1>
+  <p id="ask">Can you clear it?</p>
+  <a id="play" href="https://play.google.com/store/apps/details?id=com.NasMoStuido.GrandCarSimulatorVintageCar&amp;referrer=utm_source%3Dpostcard%26utm_medium%3Dshare">Play</a>
+</main>
+<script>
+  // The number behind the question mark names the island (Scripts/Post.cs of the game). A phone with the game opens it there and never comes to this page;
+  // if it does come, the button opens the game with this island, or Google Play where the game is not installed yet.
+  const words = {
+    en: ["A friend sent you an island", "Can you clear it?", "Play"],
+    pt: ["Um amigo enviou uma ilha para você", "Você consegue?", "Jogar"],
+    es: ["Un amigo te envió una isla", "¿Puedes completarla?", "Jugar"],
+    id: ["Temanmu mengirim sebuah pulau", "Bisakah kamu menyelesaikannya?", "Main"],
+    fr: ["Un ami t'envoie une île", "Peux-tu la finir ?", "Jouer"],
+    de: ["Ein Freund schickt dir eine Insel", "Schaffst du sie?", "Spielen"],
+    it: ["Un amico ti manda un'isola", "Riesci a finirla?", "Gioca"],
+    nl: ["Een vriend stuurt je een eiland", "Kun jij het uitspelen?", "Spelen"]
+  };
+  const tongue = navigator.language.slice(0, 2).toLowerCase().replace("in", "id"), mine = words[tongue] || words.en;
+  document.documentElement.lang = words[tongue] ? tongue : "en";
+  ["sent", "ask", "play"].forEach((name, i) => document.getElementById(name).textContent = mine[i]);
+  const store = document.getElementById("play").href;
+  if (/Android/.test(navigator.userAgent)) {
+    const there = number ? `intent://mohsinmon.github.io/car-island/?${number}#Intent;scheme=https;package=com.NasMoStuido.GrandCarSimulatorVintageCar;S.browser_fallback_url=${encodeURIComponent(store)};end` : store;
+    document.getElementById("play").href = there;
+    location.replace(there);
+  }
+</script>
+</body>
+</html>
